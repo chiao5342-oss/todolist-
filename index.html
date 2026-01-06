@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Activity 05 – To-do-list – Your Name – Student ID</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #658632, #da5780);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(103, 61, 163, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    color: #aae7c2;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin: 0;
+}
+
+header p {
+    opacity: 0.85;
+}
+
+/* Form */
+.form {
+    background: rgba(67, 77, 129, 0.15);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.form input,
+.form textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.form button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #ae659b, #61124f);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Tasks */
+.tasks {
+    margin-top: 25px;
+}
+
+.task {
+    background: rgba(189, 86, 86, 0.18);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 15px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.task h3 {
+    margin: 0;
+}
+
+.task p {
+    margin: 6px 0 14px;
+    opacity: 0.9;
+}
+
+/* Actions */
+.actions button {
+    border: none;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+.success { background: #8ca55a; color: #000; }
+.pause { background: #f7d368; color: #000; }
+.emergency { background: #8c73b2; color: #fff; }
+.delete { background: #bdbdbd; }
+
+/* States */
+.done {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.paused {
+    border-left: 6px solid #f7d368;
+}
+
+.urgent {
+    border-left: 6px solid #ff5252;
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+    <header>
+        <h1>🚀  To-do List</h1>
+        <p>Plan • Focus • Achieve</p>
+    </header>
+
+    <section class="form">
+        <input type="text" id="taskName" placeholder="Task name">
+        <textarea id="taskDesc" rows="3" placeholder="Task description"></textarea>
+        <button onclick="addTask()">Add Task</button>
+    </section>
+
+    <section class="tasks" id="taskList"></section>
+</main>
+
+<script>
+function addTask() {
+    const name = taskName.value.trim();
+    const desc = taskDesc.value.trim();
+
+    if (!name || !desc) {
+        alert("Please fill in all fields");
+        return;
+    }
+
+    const task = document.createElement("div");
+    task.className = "task";
+
+    task.innerHTML = `
+        <h3>${name}</h3>
+        <p>${desc}</p>
+        <div class="actions">
+            <button class="success" onclick="markSuccess(this)">Success</button>
+            <button class="pause" onclick="markPause(this)">Pause</button>
+            <button class="emergency" onclick="markEmergency(this)">Emergency</button>
+            <button class="delete" onclick="deleteTask(this)">Delete</button>
+        </div>
+    `;
+
+    taskList.appendChild(task);
+    taskName.value = "";
+    taskDesc.value = "";
+}
+
+function markSuccess(btn) {
+    const task = btn.closest(".task");
+    task.classList.add("done");
+    task.classList.remove("paused", "urgent");
+}
+
+function markPause(btn) {
+    const task = btn.closest(".task");
+    task.classList.toggle("paused");
+    task.classList.remove("urgent");
+}
+
+function markEmergency(btn) {
+    const task = btn.closest(".task");
+    task.classList.toggle("urgent");
+    task.classList.remove("paused");
+}
+
+function deleteTask(btn) {
+    btn.closest(".task").remove();
+}
+</script>
+
+</body>
+</html>
